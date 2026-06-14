@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Diabetes Prediction</title>
+  <style>
+    :root {
+      --bg-light: url("{% static 'DiabetesPrediction/image/img4.jpg' %}");
+      --bg-dark: #121212;
+      --card-light: #ffffff;
+      --card-dark: #1e1e1e;
+      --text-light: #000000;
+      --text-dark: #ffffff;
+      --btn-light: #4dc3ff;
+      --btn-dark: #0088cc;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-image: var(--bg-light);
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    .toggle-switch {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .main {
+      max-width: 600px;
+      margin: 10vh auto;
+      background-color: var(--card-light);
+      border-radius: 15px;
+      padding: 40px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      color: var(--text-light);
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    h1 {
+      color: #0086b3;
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    form input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background: transparent;
+      color: var(--text-light);
+      font-size: 1rem;
+    }
+
+    input[type="submit"] {
+      grid-column: span 2;
+      background-color: var(--btn-light);
+      color: white;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #38bdf8;
+    }
+
+    .dark-mode {
+      background-color: var(--bg-dark);
+      background-image: none;
+      color: var(--text-dark);
+    }
+
+    .dark-mode .main {
+      background-color: var(--card-dark);
+      color: var(--text-dark);
+    }
+
+    .dark-mode input[type="submit"] {
+      background-color: var(--btn-dark);
+    }
+
+    .dark-mode input[type="submit"]:hover {
+      background-color: #00aaff;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #ff5722;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="toggle-switch">
+    <label>
+      <input type="checkbox" id="theme-toggle" /> Toggle Dark Mode
+    </label>
+  </div>
+
+  <div class="main">
+    <h1>Quick Health Check</h1>
+    <form action="result">
+      {% csrf_token %}
+      <input type="number" name="n1" placeholder="Pregnancies (0–17)" min="0" max="17" required>
+      <input type="number" name="n2" placeholder="Glucose Level (0–199 mg/dL)" min="0" max="199" required>
+      <input type="number" name="n3" placeholder="Blood Pressure (0–122 mm Hg)" min="0" max="140" required>
+      <input type="number" name="n4" placeholder="Skin Thickness (0–99 mm)" min="0" max="99" required>
+      <input type="number" name="n5" placeholder="Insulin (0–846 mu U/ml)" min="0" max="846" required>
+      <input type="number" name="n6" placeholder="BMI (0.0–67.1)" min="0" max="67.1" step="0.1" required>
+      <input type="number" name="n7" placeholder="Diabetes Pedigree Function (0.078–2.42)" min="0.078" max="2.42" step="0.01" required>
+      <input type="number" name="n8" placeholder="Age (21–81)" min="21" max="90" required>
+      <input type="submit" value="Predict">
+    </form>
+    
+    <div class="result">
+      Result: {{ result2 }}
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById("theme-toggle");
+    toggle.addEventListener("change", () => {
+      document.body.classList.toggle("dark-mode", toggle.checked);
+    });
+  </script>
+</body>
+</html>

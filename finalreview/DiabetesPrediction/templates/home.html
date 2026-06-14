@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Home - Diabetes Prediction</title>
+    <style>
+      :root {
+        --bg-light: url("{% static 'DiabetesPrediction/image/img1.jpg' %}");
+        --bg-dark: #121212;
+        --card-light: rgba(255, 255, 255, 0.85);
+        --card-dark: #1e1e1e;
+        --text-light: #000000;
+        --text-dark: #ffffff;
+        --btn-light: #4dc3ff;
+        --btn-dark: #0088cc;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-image: var(--bg-light);
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        margin: 0;
+        padding: 0;
+        transition: background-color 0.5s ease, color 0.5s ease;
+      }
+
+      .toggle-switch {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 0.9rem;
+        color: white;
+      }
+
+      .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        text-align: center;
+        padding: 2rem;
+        color: var(--text-light);
+        transition: color 0.5s ease;
+      }
+
+      .card {
+        background-color: var(--card-light);
+        padding: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        max-width: 600px;
+        width: 90%;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        color: #0086b3;
+      }
+
+      .start-button {
+        background-color: var(--btn-light);
+        color: white;
+        padding: 14px 28px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        margin-top: 30px;
+      }
+
+      .start-button:hover {
+        background-color: #38bdf8;
+      }
+
+      .dark-mode {
+        background-color: var(--bg-dark);
+        background-image: none;
+        color: var(--text-dark);
+      }
+
+      .dark-mode .container {
+        color: var(--text-dark);
+      }
+
+      .dark-mode .card {
+        background-color: var(--card-dark);
+      }
+
+      .dark-mode .start-button {
+        background-color: var(--btn-dark);
+      }
+
+      .dark-mode .start-button:hover {
+        background-color: #00aaff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toggle-switch">
+      <label>
+        <input type="checkbox" id="theme-toggle" /> Toggle Dark Mode
+      </label>
+    </div>
+    <div class="container">
+      <div class="card">
+        <h1>Welcome to the Diabetes Prediction System</h1>
+        <p>Get your risk score instantly by answering a few quick questions.</p>
+        <form action="predict">
+          <input class="start-button" type="submit" value="Let's Get Started" />
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const toggle = document.getElementById("theme-toggle");
+      const body = document.body;
+
+      // Check stored mode on load
+      if (localStorage.getItem("theme") === "dark") {
+        body.classList.add("dark-mode");
+        toggle.checked = true;
+      }
+
+      toggle.addEventListener("change", () => {
+        if (toggle.checked) {
+          body.classList.add("dark-mode");
+          localStorage.setItem("theme", "dark");
+        } else {
+          body.classList.remove("dark-mode");
+          localStorage.setItem("theme", "light");
+        }
+      });
+    </script>
+  </body>
+</html>
